@@ -7,7 +7,7 @@ purposes. Before publishing it anywhere, run this checklist again.
 
 ## Attestation
 
-- The company name ("Northstar Facility Services"), all customer IDs,
+- The company name ("Example Facility Services"), all customer IDs,
   project IDs, work-order numbers, invoice/payment IDs, dates, dollar
   amounts, and every seeded exception in this dataset were **generated
   from scratch** by `fixtures/generate_fixtures.py` using a fixed random
@@ -19,6 +19,14 @@ purposes. Before publishing it anywhere, run this checklist again.
   to any one client's schema, cost-code structure, or business rules.
 - No file in this repository references any real company, project number,
   contract value, or individual by name.
+- The placeholder company name deliberately uses the reserved-example
+  convention (as RFC 2606 reserves `example.com` for documentation) so that
+  it cannot plausibly collide with an operating business. **"Invented from
+  scratch" is not by itself a safe test** — a name can feel fictional and
+  still belong to a real company. This repository previously used a name
+  that turned out to match an operating facility-services company with a
+  BBB listing and an active EIN; the collision was accidental, but the
+  attestation above was wrong for as long as it stood.
 
 ## Why this matters
 
@@ -35,5 +43,8 @@ case study doesn't have to wait on that permission.
 - [ ] Re-read this file.
 - [ ] Confirm no new fixture, script, or doc references real names, real
       dollar amounts, or a real project/job number.
+- [ ] **Search the web for any company, product, or person name used as a
+      placeholder before publishing.** Prefer `Example ...` style names.
+      Do not rely on a name having been invented.
 - [ ] If in doubt about a specific number or pattern, generalize it further
       rather than publishing it "to be safe."

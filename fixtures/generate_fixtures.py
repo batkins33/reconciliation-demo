@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates a fully synthetic three-source dataset for "Northstar Facility
+Generates a fully synthetic three-source dataset for "Example Facility
 Services" (a fictional commercial facility-services company) plus a ground
 -truth manifest of every exception deliberately seeded into it.
 

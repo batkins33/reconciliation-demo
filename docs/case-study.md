@@ -6,7 +6,7 @@ clean-room attestation.
 
 ## The scenario
 
-A fictional company, **Northstar Facility Services**, runs three
+A fictional company, **Example Facility Services**, runs three
 disconnected systems that are all supposed to describe the same work:
 
 - an **invoicing** export (what was billed)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reconciliation engine for the Northstar Facility Services demo.
+Reconciliation engine for the Example Facility Services demo.
 
 Joins three independently-sourced exports (invoices, payments, operations
 tracker) that are supposed to agree, and reports every place they don't:
