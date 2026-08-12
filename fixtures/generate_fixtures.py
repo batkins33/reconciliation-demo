@@ -76,9 +76,45 @@ def add_clean_trio():
                 "completion_date": completion.isoformat(), "approved_amount": amount, "billing_status": "billed"})
 
 
+def add_clean_split_payment_trio():
+    """An invoice paid through two legitimate installments that together
+
+    equal the invoice amount exactly. No exception expected: this is the
+    scenario reconcile.py's aggregated-per-invoice amount check exists for
+    -- comparing each installment against the full invoice amount
+    individually (the pre-fix behavior) would wrongly flag both rows as
+    partial_payment even though the invoice is fully paid.
+    """
+    inv_id, pay_id_1, wo_id = next_ids()
+    global pay_seq
+    pay_seq += 1
+    pay_id_2 = f"PAY-{pay_seq}"
+    cust = random.choice(CUSTOMERS)
+    proj = next_project()
+    inv_date = rand_date(BASE_DATE)
+    amount = round(random.uniform(1000, 9000), 2)
+    first = round(amount * random.uniform(0.3, 0.6), 2)
+    second = round(amount - first, 2)
+    completion = rand_date(inv_date, 10)
+
+    invoices.append({"invoice_id": inv_id, "customer_id": cust, "project_id": proj,
+                      "invoice_date": inv_date.isoformat(), "amount": amount, "status": "sent"})
+    payments.append({"payment_id": pay_id_1, "invoice_reference": inv_id, "customer_reference": cust,
+                      "payment_date": rand_date(inv_date, 10).isoformat(), "amount": first, "payment_method": "ACH"})
+    payments.append({"payment_id": pay_id_2, "invoice_reference": inv_id, "customer_reference": cust,
+                      "payment_date": rand_date(inv_date, 20).isoformat(), "amount": second, "payment_method": "ACH"})
+    ops.append({"work_order": wo_id, "customer_id": cust, "project_id": proj,
+                "completion_date": completion.isoformat(), "approved_amount": amount, "billing_status": "billed"})
+
+
 # 50 clean, fully-reconciled trios
 for _ in range(50):
     add_clean_trio()
+
+# 5 clean trios paid via two legitimate installments -- proves the
+# aggregated amount check doesn't false-positive on ordinary split payments.
+for _ in range(5):
+    add_clean_split_payment_trio()
 
 
 def seed(exc_type, builder):
@@ -178,12 +214,25 @@ def b_id_typo():
     return "Low", {"invoice_id": inv_id, "work_order": wo_id}
 
 
+_date_out_of_window_calls = 0
+
+
 def b_date_out_of_window():
+    # Alternates late/early across the 3 seeded instances so ground truth
+    # covers both directions -- a payment recorded well *before* the
+    # invoice date is just as much a data error as one well after it, and
+    # only seeding late cases would let a one-sided window check pass
+    # every test while still missing early-date errors in real data.
+    global _date_out_of_window_calls
+    is_early = _date_out_of_window_calls % 2 == 1
+    _date_out_of_window_calls += 1
+
     inv_id, pay_id, wo_id = next_ids()
     cust, proj = random.choice(CUSTOMERS), next_project()
     inv_date = rand_date(BASE_DATE)
     amount = round(random.uniform(400, 9000), 2)
-    pay_date = inv_date + timedelta(days=random.randint(120, 200))  # far outside 90-day window
+    offset = timedelta(days=random.randint(120, 200))  # far outside 90-day window
+    pay_date = inv_date - offset if is_early else inv_date + offset
     invoices.append({"invoice_id": inv_id, "customer_id": cust, "project_id": proj,
                       "invoice_date": inv_date.isoformat(), "amount": amount, "status": "sent"})
     payments.append({"payment_id": pay_id, "invoice_reference": inv_id, "customer_reference": cust,

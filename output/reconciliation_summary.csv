@@ -1,6 +1,6 @@
 metric,value
-invoices_total,83
-payments_total,80
-operations_rows_total,77
+invoices_total,88
+payments_total,90
+operations_rows_total,82
 exceptions_found,33
-invoices_with_no_exception,50
+invoices_with_no_exception,55

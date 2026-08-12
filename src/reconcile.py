@@ -45,8 +45,9 @@ def reconcile(invoices, payments, ops):
     ops_by_project = {normalize_id(r["project_id"]): r for r in ops}
 
     payment_refs_seen = set()
+    payments_by_inv = defaultdict(list)
 
-    # --- payments: existence, amount, date ---
+    # --- payments: existence, date ---
     for pay in payments:
         inv_key = normalize_id(pay["invoice_reference"])
         payment_refs_seen.add(inv_key)
@@ -55,17 +56,36 @@ def reconcile(invoices, payments, ops):
             exceptions.append(classify("payment_without_invoice",
                                         invoice_id=pay["invoice_reference"], payment_id=pay["payment_id"]))
             continue
-
-        inv_amt, pay_amt = parse_amount(inv["amount"]), parse_amount(pay["amount"])
-        if inv_amt is not None and pay_amt is not None:
-            if pay_amt < inv_amt - 0.01:
-                exceptions.append(classify("partial_payment", invoice_id=inv["invoice_id"], payment_id=pay["payment_id"]))
-            elif pay_amt > inv_amt + 0.01:
-                exceptions.append(classify("overpayment", invoice_id=inv["invoice_id"], payment_id=pay["payment_id"]))
+        payments_by_inv[inv_key].append(pay)
 
         inv_date, pay_date = parse_date(inv["invoice_date"]), parse_date(pay["payment_date"])
-        if inv_date and pay_date and (pay_date - inv_date).days > 90:
+        # abs(): a payment recorded well *before* the invoice date is just as
+        # much a data error as one recorded well after it -- both mean the
+        # payment date can't be trusted at face value.
+        if inv_date and pay_date and abs((pay_date - inv_date).days) > 90:
             exceptions.append(classify("date_out_of_window", invoice_id=inv["invoice_id"], payment_id=pay["payment_id"]))
+
+    # --- payments: amount, aggregated per invoice ---
+    # An invoice paid through two or more legitimate installments must be
+    # judged on the *total* collected, not each row against the full
+    # invoice amount -- comparing row-by-row flags every ordinary
+    # installment as a false partial_payment.
+    for inv_key, pays in payments_by_inv.items():
+        inv = invoice_index[inv_key]
+        inv_amt = parse_amount(inv["amount"])
+        pay_amts = [parse_amount(p["amount"]) for p in pays]
+        if inv_amt is None or any(amt is None for amt in pay_amts):
+            continue
+        total_paid = sum(pay_amts)
+        # Ground truth seeds these as single-payment scenarios; for a
+        # genuinely split payment that still doesn't reconcile, the most
+        # recent installment is the one that actually reveals the shortfall
+        # or overage, so it's the more useful payment_id to report against.
+        representative_payment_id = pays[-1]["payment_id"]
+        if total_paid < inv_amt - 0.01:
+            exceptions.append(classify("partial_payment", invoice_id=inv["invoice_id"], payment_id=representative_payment_id))
+        elif total_paid > inv_amt + 0.01:
+            exceptions.append(classify("overpayment", invoice_id=inv["invoice_id"], payment_id=representative_payment_id))
 
     # --- invoices: blank ids, missing payment, missing from ops, ops cross-checks ---
     for inv in invoices:

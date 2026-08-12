@@ -20,7 +20,7 @@ complaint forces the question.
 
 ## What the engine found
 
-Run against 83 invoices / 80 payments / 77 operations rows, with 33
+Run against 88 invoices / 90 payments / 82 operations rows, with 33
 exceptions deliberately seeded across 11 categories:
 
 | Result | Value |
@@ -28,7 +28,7 @@ exceptions deliberately seeded across 11 categories:
 | Seeded exceptions | 33, across 11 categories |
 | Correctly identified | **33 / 33 (100%)** |
 | False positives | 0 |
-| Clean, fully-reconciled invoices | 50 / 83 |
+| Clean, fully-reconciled invoices | 55 / 88 |
 
 That recall number is measured, not asserted — `tests/test_recall.py`
 grades every run against the ground-truth manifest that was generated
@@ -42,10 +42,10 @@ A few real rows from `output/exceptions.csv` (unedited):
 
 | Type | Severity | Invoice | Explanation | Suggested action |
 |---|---|---|---|---|
-| cancelled_still_billed | High | INV-1080 | Work is marked cancelled in operations but an invoice was still issued. | Review for credit/void; possible billing error. |
-| duplicate_invoice | High | INV-1053 | Same invoice ID appears more than once in the invoice source. | Deduplicate source file before billing. |
-| missing_payment | High | INV-1056 | Invoice is marked sent but no corresponding payment record exists. | Confirm receivable status with the customer. |
-| id_typo | Low | INV-1066 | Customer ID differs between sources by more than formatting — likely a data-entry error. | Normalize/correct the identifier at the source. |
+| cancelled_still_billed | High | INV-1085 | Work is marked cancelled in operations but an invoice was still issued. | Review for credit/void; possible billing error. |
+| duplicate_invoice | High | INV-1058 | Same invoice ID appears more than once in the invoice source. | Deduplicate source file before billing. |
+| missing_payment | High | INV-1061 | Invoice is marked sent but no corresponding payment record exists. | Confirm receivable status with the customer. |
+| id_typo | Low | INV-1072 | Customer ID differs between sources by more than formatting -- likely a data-entry error. | Normalize/correct the identifier at the source. |
 
 ## What this proves, and what it doesn't
 

@@ -1,34 +1,34 @@
 type,severity,invoice_id,payment_id,work_order,explanation,suggested_action
-blank_identifier,High,INV-1077,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
-blank_identifier,High,INV-1076,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
-blank_identifier,High,INV-1075,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
-cancelled_still_billed,High,INV-1080,,WO-9080,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
-cancelled_still_billed,High,INV-1078,,WO-9078,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
-cancelled_still_billed,High,INV-1079,,WO-9079,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
-duplicate_invoice,High,INV-1053,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
-duplicate_invoice,High,INV-1051,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
-duplicate_invoice,High,INV-1052,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
-missing_payment,High,INV-1056,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
-missing_payment,High,INV-1054,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
-missing_payment,High,INV-1055,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
-payment_without_invoice,High,INV-1058,PAY-5058,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
-payment_without_invoice,High,INV-1059,PAY-5059,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
-payment_without_invoice,High,INV-1057,PAY-5057,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
-amount_mismatch,Medium,INV-1073,,WO-9073,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
-amount_mismatch,Medium,INV-1074,,WO-9074,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
-amount_mismatch,Medium,INV-1072,,WO-9072,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
-missing_from_operations,Medium,INV-1081,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
-missing_from_operations,Medium,INV-1083,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
-missing_from_operations,Medium,INV-1082,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
-overpayment,Medium,INV-1063,PAY-5063,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
-overpayment,Medium,INV-1065,PAY-5065,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
-overpayment,Medium,INV-1064,PAY-5064,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
-partial_payment,Medium,INV-1061,PAY-5061,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
-partial_payment,Medium,INV-1060,PAY-5060,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
-partial_payment,Medium,INV-1062,PAY-5062,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
-date_out_of_window,Low,INV-1070,PAY-5070,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
-date_out_of_window,Low,INV-1071,PAY-5071,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
-date_out_of_window,Low,INV-1069,PAY-5069,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
-id_typo,Low,INV-1068,,WO-9068,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.
-id_typo,Low,INV-1067,,WO-9067,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.
-id_typo,Low,INV-1066,,WO-9066,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.
+blank_identifier,High,INV-1082,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
+blank_identifier,High,INV-1080,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
+blank_identifier,High,INV-1081,,,A required identifier is missing on one or more records.,Backfill the identifier before this record can reconcile.
+cancelled_still_billed,High,INV-1085,,WO-9085,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
+cancelled_still_billed,High,INV-1084,,WO-9084,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
+cancelled_still_billed,High,INV-1083,,WO-9083,Work is marked cancelled in operations but an invoice was still issued.,Review for credit/void; possible billing error.
+duplicate_invoice,High,INV-1058,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
+duplicate_invoice,High,INV-1057,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
+duplicate_invoice,High,INV-1056,,,Same invoice ID appears more than once in the invoice source.,Deduplicate source file before billing.
+missing_payment,High,INV-1061,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
+missing_payment,High,INV-1060,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
+missing_payment,High,INV-1059,,,Invoice is marked sent but no corresponding payment record exists.,Confirm receivable status with the customer.
+payment_without_invoice,High,INV-1062,PAY-5067,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
+payment_without_invoice,High,INV-1063,PAY-5068,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
+payment_without_invoice,High,INV-1064,PAY-5069,,A payment references an invoice ID that does not exist in the invoice source.,Locate the missing invoice or correct the reference.
+amount_mismatch,Medium,INV-1079,,WO-9079,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
+amount_mismatch,Medium,INV-1077,,WO-9077,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
+amount_mismatch,Medium,INV-1078,,WO-9078,Invoiced amount and operationally-approved amount disagree.,Confirm which figure is authoritative before billing.
+missing_from_operations,Medium,INV-1086,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
+missing_from_operations,Medium,INV-1087,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
+missing_from_operations,Medium,INV-1088,,,Invoice exists with no corresponding record in the operations tracker.,Confirm the work was actually performed and logged.
+overpayment,Medium,INV-1070,PAY-5075,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
+overpayment,Medium,INV-1069,PAY-5074,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
+overpayment,Medium,INV-1068,PAY-5073,,Payment amount exceeds the invoiced amount.,Confirm whether a credit or refund is owed.
+partial_payment,Medium,INV-1067,PAY-5072,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
+partial_payment,Medium,INV-1066,PAY-5071,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
+partial_payment,Medium,INV-1065,PAY-5070,,Payment amount is less than the invoiced amount.,Confirm whether a balance remains outstanding.
+date_out_of_window,Low,INV-1075,PAY-5080,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
+date_out_of_window,Low,INV-1074,PAY-5079,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
+date_out_of_window,Low,INV-1076,PAY-5081,,Payment date falls well outside the expected window relative to the invoice date.,Verify the payment date was recorded correctly.
+id_typo,Low,INV-1072,,WO-9072,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.
+id_typo,Low,INV-1073,,WO-9073,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.
+id_typo,Low,INV-1071,,WO-9071,Customer ID differs between sources by more than formatting -- likely a data-entry error.,Normalize/correct the identifier at the source.

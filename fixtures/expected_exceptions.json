@@ -3,188 +3,188 @@
     {
       "type": "duplicate_invoice",
       "severity": "High",
-      "invoice_id": "INV-1051"
-    },
-    {
-      "type": "duplicate_invoice",
-      "severity": "High",
-      "invoice_id": "INV-1052"
-    },
-    {
-      "type": "duplicate_invoice",
-      "severity": "High",
-      "invoice_id": "INV-1053"
-    },
-    {
-      "type": "missing_payment",
-      "severity": "High",
-      "invoice_id": "INV-1054"
-    },
-    {
-      "type": "missing_payment",
-      "severity": "High",
-      "invoice_id": "INV-1055"
-    },
-    {
-      "type": "missing_payment",
-      "severity": "High",
       "invoice_id": "INV-1056"
     },
     {
+      "type": "duplicate_invoice",
+      "severity": "High",
+      "invoice_id": "INV-1057"
+    },
+    {
+      "type": "duplicate_invoice",
+      "severity": "High",
+      "invoice_id": "INV-1058"
+    },
+    {
+      "type": "missing_payment",
+      "severity": "High",
+      "invoice_id": "INV-1059"
+    },
+    {
+      "type": "missing_payment",
+      "severity": "High",
+      "invoice_id": "INV-1060"
+    },
+    {
+      "type": "missing_payment",
+      "severity": "High",
+      "invoice_id": "INV-1061"
+    },
+    {
       "type": "payment_without_invoice",
       "severity": "High",
-      "invoice_id": "INV-1057",
-      "payment_id": "PAY-5057"
-    },
-    {
-      "type": "payment_without_invoice",
-      "severity": "High",
-      "invoice_id": "INV-1058",
-      "payment_id": "PAY-5058"
-    },
-    {
-      "type": "payment_without_invoice",
-      "severity": "High",
-      "invoice_id": "INV-1059",
-      "payment_id": "PAY-5059"
-    },
-    {
-      "type": "partial_payment",
-      "severity": "Medium",
-      "invoice_id": "INV-1060",
-      "payment_id": "PAY-5060"
-    },
-    {
-      "type": "partial_payment",
-      "severity": "Medium",
-      "invoice_id": "INV-1061",
-      "payment_id": "PAY-5061"
-    },
-    {
-      "type": "partial_payment",
-      "severity": "Medium",
       "invoice_id": "INV-1062",
-      "payment_id": "PAY-5062"
+      "payment_id": "PAY-5067"
     },
     {
-      "type": "overpayment",
-      "severity": "Medium",
+      "type": "payment_without_invoice",
+      "severity": "High",
       "invoice_id": "INV-1063",
-      "payment_id": "PAY-5063"
+      "payment_id": "PAY-5068"
     },
     {
-      "type": "overpayment",
-      "severity": "Medium",
+      "type": "payment_without_invoice",
+      "severity": "High",
       "invoice_id": "INV-1064",
-      "payment_id": "PAY-5064"
-    },
-    {
-      "type": "overpayment",
-      "severity": "Medium",
-      "invoice_id": "INV-1065",
-      "payment_id": "PAY-5065"
-    },
-    {
-      "type": "id_typo",
-      "severity": "Low",
-      "invoice_id": "INV-1066",
-      "work_order": "WO-9066"
-    },
-    {
-      "type": "id_typo",
-      "severity": "Low",
-      "invoice_id": "INV-1067",
-      "work_order": "WO-9067"
-    },
-    {
-      "type": "id_typo",
-      "severity": "Low",
-      "invoice_id": "INV-1068",
-      "work_order": "WO-9068"
-    },
-    {
-      "type": "date_out_of_window",
-      "severity": "Low",
-      "invoice_id": "INV-1069",
       "payment_id": "PAY-5069"
     },
     {
-      "type": "date_out_of_window",
-      "severity": "Low",
-      "invoice_id": "INV-1070",
+      "type": "partial_payment",
+      "severity": "Medium",
+      "invoice_id": "INV-1065",
       "payment_id": "PAY-5070"
     },
     {
-      "type": "date_out_of_window",
-      "severity": "Low",
-      "invoice_id": "INV-1071",
+      "type": "partial_payment",
+      "severity": "Medium",
+      "invoice_id": "INV-1066",
       "payment_id": "PAY-5071"
     },
     {
-      "type": "amount_mismatch",
+      "type": "partial_payment",
       "severity": "Medium",
+      "invoice_id": "INV-1067",
+      "payment_id": "PAY-5072"
+    },
+    {
+      "type": "overpayment",
+      "severity": "Medium",
+      "invoice_id": "INV-1068",
+      "payment_id": "PAY-5073"
+    },
+    {
+      "type": "overpayment",
+      "severity": "Medium",
+      "invoice_id": "INV-1069",
+      "payment_id": "PAY-5074"
+    },
+    {
+      "type": "overpayment",
+      "severity": "Medium",
+      "invoice_id": "INV-1070",
+      "payment_id": "PAY-5075"
+    },
+    {
+      "type": "id_typo",
+      "severity": "Low",
+      "invoice_id": "INV-1071",
+      "work_order": "WO-9071"
+    },
+    {
+      "type": "id_typo",
+      "severity": "Low",
       "invoice_id": "INV-1072",
       "work_order": "WO-9072"
     },
     {
-      "type": "amount_mismatch",
-      "severity": "Medium",
+      "type": "id_typo",
+      "severity": "Low",
       "invoice_id": "INV-1073",
       "work_order": "WO-9073"
     },
     {
+      "type": "date_out_of_window",
+      "severity": "Low",
+      "invoice_id": "INV-1074",
+      "payment_id": "PAY-5079"
+    },
+    {
+      "type": "date_out_of_window",
+      "severity": "Low",
+      "invoice_id": "INV-1075",
+      "payment_id": "PAY-5080"
+    },
+    {
+      "type": "date_out_of_window",
+      "severity": "Low",
+      "invoice_id": "INV-1076",
+      "payment_id": "PAY-5081"
+    },
+    {
       "type": "amount_mismatch",
       "severity": "Medium",
-      "invoice_id": "INV-1074",
-      "work_order": "WO-9074"
+      "invoice_id": "INV-1077",
+      "work_order": "WO-9077"
     },
     {
-      "type": "blank_identifier",
-      "severity": "High",
-      "invoice_id": "INV-1075"
-    },
-    {
-      "type": "blank_identifier",
-      "severity": "High",
-      "invoice_id": "INV-1076"
-    },
-    {
-      "type": "blank_identifier",
-      "severity": "High",
-      "invoice_id": "INV-1077"
-    },
-    {
-      "type": "cancelled_still_billed",
-      "severity": "High",
+      "type": "amount_mismatch",
+      "severity": "Medium",
       "invoice_id": "INV-1078",
       "work_order": "WO-9078"
     },
     {
-      "type": "cancelled_still_billed",
-      "severity": "High",
+      "type": "amount_mismatch",
+      "severity": "Medium",
       "invoice_id": "INV-1079",
       "work_order": "WO-9079"
     },
     {
-      "type": "cancelled_still_billed",
+      "type": "blank_identifier",
       "severity": "High",
-      "invoice_id": "INV-1080",
-      "work_order": "WO-9080"
+      "invoice_id": "INV-1080"
     },
     {
-      "type": "missing_from_operations",
-      "severity": "Medium",
+      "type": "blank_identifier",
+      "severity": "High",
       "invoice_id": "INV-1081"
     },
     {
-      "type": "missing_from_operations",
-      "severity": "Medium",
+      "type": "blank_identifier",
+      "severity": "High",
       "invoice_id": "INV-1082"
+    },
+    {
+      "type": "cancelled_still_billed",
+      "severity": "High",
+      "invoice_id": "INV-1083",
+      "work_order": "WO-9083"
+    },
+    {
+      "type": "cancelled_still_billed",
+      "severity": "High",
+      "invoice_id": "INV-1084",
+      "work_order": "WO-9084"
+    },
+    {
+      "type": "cancelled_still_billed",
+      "severity": "High",
+      "invoice_id": "INV-1085",
+      "work_order": "WO-9085"
     },
     {
       "type": "missing_from_operations",
       "severity": "Medium",
-      "invoice_id": "INV-1083"
+      "invoice_id": "INV-1086"
+    },
+    {
+      "type": "missing_from_operations",
+      "severity": "Medium",
+      "invoice_id": "INV-1087"
+    },
+    {
+      "type": "missing_from_operations",
+      "severity": "Medium",
+      "invoice_id": "INV-1088"
     }
   ],
   "count": 33
