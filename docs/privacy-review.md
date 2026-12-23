@@ -30,13 +30,11 @@ purposes. Before publishing it anywhere, run this checklist again.
 
 ## Why this matters
 
-The person building this demo currently holds a full-time role where the
-strongest real evidence of this exact skill set exists inside a client
-project marked business-sensitive. That evidence is genuinely strong, but
-it cannot be used as public portfolio proof without the employer's
-written permission (separate from this demo, and not yet obtained as of
-this writing). This repository exists specifically so that a portfolio
-case study doesn't have to wait on that permission.
+The strongest real-world evidence of this skill set comes from work done
+on business-sensitive projects for a past employer. That work cannot be
+published or used as public portfolio proof. This repository exists so
+that a portfolio case study can show the method without relying on any
+of that material.
 
 ## Before every future publish
 
