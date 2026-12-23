@@ -43,6 +43,5 @@ survive normalization). Full writeup: [`docs/case-study.md`](docs/case-study.md)
 
 ## Status
 
-Built 2026-08-07, rebuilt 2026-08-09 after the first copy was lost to an
-ephemeral session scratchpad — this is now the permanent location. Not
-yet in git, not yet pushed anywhere public.
+Public portfolio demo, built August 2026. This repository is the
+canonical copy: https://github.com/BATKINS33/reconciliation-demo
