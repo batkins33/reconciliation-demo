@@ -12,15 +12,22 @@ See ../docs/privacy-review.md for the explicit attestation.
 Deterministic: fixed random seed so the fixtures and expected results are
 reproducible run to run.
 """
+import argparse
 import csv
 import json
 import random
 from datetime import date, timedelta
 from pathlib import Path
 
-random.seed(42)
-
-OUT = Path(__file__).parent
+parser = argparse.ArgumentParser(description="Generate synthetic reconciliation inputs.")
+parser.add_argument("--seed", type=int, default=42)
+parser.add_argument("--output-dir", type=Path)
+args = parser.parse_args()
+if args.seed != 42 and (args.output_dir or Path(__file__).parent).resolve() == Path(__file__).resolve().parent:
+    parser.error("Use a separate --output-dir for alternate seeds.")
+random.seed(args.seed)
+OUT = args.output_dir or Path(__file__).parent
+OUT.mkdir(parents=True, exist_ok=True)
 CUSTOMERS = [f"C-{i:04d}" for i in range(1, 31)]
 PROJECTS = [f"P-{i:04d}" for i in range(1, 51)]
 BASE_DATE = date(2026, 1, 5)
@@ -198,13 +205,12 @@ def b_id_typo():
     cust, proj = random.choice(CUSTOMERS), next_project()
     inv_date = rand_date(BASE_DATE)
     amount = round(random.uniform(400, 9000), 2)
-    # transpose the last two digits in the customer id used by operations --
-    # customer ids are zero-padded (C-0001..C-0030) so the leading digits are
-    # always "00"; transposing THOSE would be a no-op, so swap the trailing
-    # two digits instead, which actually differ. Normalization won't fix this.
-    digits = list(cust[2:])
-    digits[-1], digits[-2] = digits[-2], digits[-1]
-    bad_cust = "C-" + "".join(digits)
+    # Swapping 11 or 22 would leave the customer ID unchanged. Substitute
+    # one digit in that case without consuming another random draw.
+    if cust[-1] == cust[-2]:
+        bad_cust = cust[:-1] + str((int(cust[-1]) + 1) % 10)
+    else:
+        bad_cust = cust[:-2] + cust[-1] + cust[-2]
     invoices.append({"invoice_id": inv_id, "customer_id": cust, "project_id": proj,
                       "invoice_date": inv_date.isoformat(), "amount": amount, "status": "sent"})
     payments.append({"payment_id": pay_id, "invoice_reference": inv_id, "customer_reference": cust,

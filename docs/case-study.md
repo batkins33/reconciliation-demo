@@ -20,21 +20,24 @@ complaint forces the question.
 
 ## What the engine found
 
-Run against 88 invoices / 90 payments / 82 operations rows, with 33
+Published seed 42 used 88 invoices / 90 payments / 82 operations rows, with 33
 exceptions deliberately seeded across 11 categories:
 
 | Result | Value |
 |---|---|
 | Seeded exceptions | 33, across 11 categories |
-| Correctly identified | **33 / 33 (100%)** |
-| False positives | 0 |
-| Clean, fully-reconciled invoices | 55 / 88 |
+| Correctly identified | **33 / 33** |
+| Unexplained output rows | 0 |
 
-That recall number is measured, not asserted — `tests/test_recall.py`
-grades every run against the ground-truth manifest that was generated
-alongside the data. Re-running `fixtures/generate_fixtures.py` with a
-different seed and re-testing is the honest way to check this claim
-yourself.
+The [sweep results](seed-sweep.csv) show 33 of 33 on each of 100 seeds
+with no extra rows. Each run compares the exported exception type and
+record IDs with the generated manifest. The sweep also verifies that
+regenerating seed 42 reproduces the three CSVs and manifest byte for byte.
+
+Separate validation tests cover unreadable amounts and dates. For example,
+a payment of `$100.00` against a 100 invoice generates a formatting warning.
+An unreadable payment amount flags the source field and prevents a
+misleading comparison against an incomplete payment total.
 
 ## Sample output
 
@@ -47,17 +50,11 @@ A few real rows from `output/exceptions.csv` (unedited):
 | missing_payment | High | INV-1061 | Invoice is marked sent but no corresponding payment record exists. | Confirm receivable status with the customer. |
 | id_typo | Low | INV-1072 | Customer ID differs between sources by more than formatting -- likely a data-entry error. | Normalize/correct the identifier at the source. |
 
-## What this proves, and what it doesn't
+## Limits
 
-**Proves:** the underlying reconciliation methodology — normalize,
-cross-match across independent sources, classify by severity, explain in
-plain language, suggest a next action — works, is testable, and scales
-past a size a person would reasonably do by hand.
-
-**Doesn't prove:** performance on a specific client's real data, which
-will have messier schemas, larger volumes, and edge cases this synthetic
-set doesn't cover. Every real engagement starts with a short scoping
-step for exactly that reason.
+The sweep varies the generated records within the same 11 scenarios.
+It does not measure throughput, performance on client data, or detection
+of errors outside the tested rules.
 
 ## Tools
 

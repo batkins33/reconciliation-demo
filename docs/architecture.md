@@ -39,12 +39,13 @@ invoices.csv            payments.csv           operations_tracker.csv
 
 ## Design choices worth calling out
 
-- **Normalize, don't guess.** Formatting differences (`c-0187` vs `C0187`)
-  are treated as the same record. Anything beyond formatting -- a
-  transposed digit, a missing record, a mismatched amount -- is reported,
-  not silently resolved. A reconciliation tool that "fixes" real
-  discrepancies on its own is more dangerous than one that's occasionally
-  noisy.
+- **Identifier matching.** Formatting variants such as `c-0187` and
+  `C0187` compare equal. Customer IDs on linked invoice and operations
+  rows that differ by one or two edits trigger `id_typo`.
+- **Field validation.** Amounts use decimal arithmetic and US grouping.
+  Currency and grouping markers trigger a warning. Invalid amounts and
+  dates are reported even on orphan rows. Only comparisons that depend
+  on unreadable fields are skipped.
 - **Severity is derived from the exception type, not invented per-row** --
   see `classify.py`'s taxonomy. That keeps the output consistent and
   makes it trivial to extend to a new exception category later.

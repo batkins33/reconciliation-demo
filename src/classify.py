@@ -4,6 +4,9 @@ so the taxonomy can be extended/reused across future reconciliation jobs
 without touching the matching engine."""
 
 TAXONOMY = {
+    "unreadable_amount": ("High", "Unreadable amount.", "Correct the amount and rerun the comparison."),
+    "unreadable_date": ("High", "Unreadable date.", "Supply a valid YYYY-MM-DD date and rerun."),
+    "formatted_amount": ("Low", "Formatted amount normalized for comparison.", "Verify US currency and grouping conventions."),
     "duplicate_invoice": ("High", "Same invoice ID appears more than once in the invoice source.", "Deduplicate source file before billing."),
     "missing_payment": ("High", "Invoice is marked sent but no corresponding payment record exists.", "Confirm receivable status with the customer."),
     "payment_without_invoice": ("High", "A payment references an invoice ID that does not exist in the invoice source.", "Locate the missing invoice or correct the reference."),

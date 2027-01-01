@@ -14,7 +14,9 @@ it with a measured recall number instead of a claimed one.
 ```bash
 python3 fixtures/generate_fixtures.py   # builds invoices.csv / payments.csv / operations_tracker.csv
 python3 src/reconcile.py                # writes output/reconciliation_summary.csv + exceptions.csv
-python3 tests/test_recall.py            # grades the run against the seeded ground truth
+python3 tests/test_recall.py            # grades the published seed 42
+python3 tests/test_validation.py        # checks exported warnings and comparisons
+python3 tests/test_seed_sweep.py        # prints CSV for seeds 1–100 using temporary files
 ```
 
 No dependencies beyond the Python 3 standard library.
@@ -33,13 +35,19 @@ docs/privacy-review.md          clean-room attestation -- read before publishing
 PORTFOLIO_MANIFEST.md           one-page summary for linking from a profile/site
 ```
 
-## Current result
+## Synthetic test results
 
-33/33 seeded exceptions correctly identified, 0 false positives, across
-11 categories (duplicate invoices, missing/orphaned payments, partial
-and over-payments, amount mismatches, date-window violations, blank
-identifiers, cancelled-but-billed work, and identifier typos that
-survive normalization). Full writeup: [`docs/case-study.md`](docs/case-study.md).
+The published seed 42 produced 33 matches for 33 seeded exceptions across
+11 categories. The [100-seed sweep](docs/seed-sweep.csv) produced 33/33
+on each seed, with zero unexplained rows. The grader compares exception
+type and record IDs one-to-one. These results apply only to the generated
+cases. See the [case study](docs/case-study.md).
+
+Separate tests check all six amount and date fields. Blank or invalid
+values generate an `unreadable_amount` or `unreadable_date` entry in
+`output/exceptions.csv`. Under the US formatting convention, `$100.00`
+and `1,000` generate a `formatted_amount` warning and are compared as
+100 and 1000. Quote fields containing commas in CSV input.
 
 ## Status
 

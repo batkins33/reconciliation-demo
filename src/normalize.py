@@ -1,6 +1,7 @@
 """Normalization helpers shared by the reconciliation engine."""
 import re
 from datetime import date
+from decimal import Decimal, InvalidOperation
 
 
 def normalize_id(value):
@@ -14,10 +15,17 @@ def normalize_id(value):
     return re.sub(r"[^A-Z0-9]", "", str(value).upper().strip())
 
 
+# US export convention. Validate grouping before removing separators.
+_AMOUNT = re.compile(r"[+-]?\$?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?")
+
+
 def parse_amount(value):
+    raw = str(value).strip()
+    if not _AMOUNT.fullmatch(raw):
+        return None
     try:
-        return round(float(value), 2)
-    except (TypeError, ValueError):
+        return Decimal(raw.replace("$", "").replace(",", "")).quantize(Decimal("0.01"))
+    except InvalidOperation:
         return None
 
 
